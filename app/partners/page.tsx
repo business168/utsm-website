@@ -49,6 +49,10 @@ const visionarySponsors: Sponsor[] = [
     name: "Shannonville Motorsport Park", logo: "/sponsors/shannonville.png", url: "https://shannonville.com",
     blurb: "As the birthplace of champions since 1953, Shannonville hosts a variety of high-octane races and events for spectators. They offer track rentals and on-track activities for the public, such as drags, drifting, and motorcycle track days. Shannonville's track allowed our Prototype team to test, race, and verify our battery-electric vehicle, validating our setup for the SEMA competition.",
   },
+  {
+    name: "Asset Panda", logo: "/sponsors/assetpanda.png", url: "https://www.assetpanda.com",
+    blurb: "Asset Panda is an asset management platform to enhance inventory traceability and operations, allowing for effective resource management. Through their support, they helped us set up and manage a database to help us significantly improve asset management within UTSM. We are so grateful to Asset Panda for being a visionary sponsor in helping us support our mission!",
+  },
 ];
 
 const otherSponsors: Sponsor[] = [
