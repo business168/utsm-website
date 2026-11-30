@@ -172,6 +172,7 @@ export default function CarPageContent({ car }: { car: keyof typeof cars }) {
           <img
             src={t.sidePhoto}
             alt={`${t.name} ${t.type}`}
+            decoding="async"
             style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: t.sidePosition, transform: 'sideTransform' in t ? t.sideTransform : undefined, display: 'block' }}
           />
           <div style={{ position: 'absolute', inset: 0, background: `linear-gradient(to right, ${t.panel} 0%, transparent 35%)` }} />
@@ -227,6 +228,8 @@ export default function CarPageContent({ car }: { car: keyof typeof cars }) {
         <motion.img
           src={t.heroPhoto}
           alt={`${t.name} at Shell Eco-Marathon 2026`}
+          loading="lazy"
+          decoding="async"
           initial={{ scale: 1.1, opacity: 0 }}
           whileInView={{ scale: 1, opacity: 1 }}
           viewport={vp}

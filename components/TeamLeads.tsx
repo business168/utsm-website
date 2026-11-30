@@ -140,7 +140,7 @@ export default function TeamLeads({ car, team, subtitle, squarePhotos, rows, arc
               SEASON ARCHIVE
             </p>
             <h2 style={{ fontFamily: "var(--font-anton)", fontSize: "clamp(1.6rem, 3.5vw, 2.4rem)", color: "white", textTransform: "uppercase", letterSpacing: "0.08em", margin: 0 }}>
-              {team} Leads 2t6
+              {team} Leads 2t5–2t6
             </h2>
             {subtitle && <p style={{ fontSize: "0.6rem", fontWeight: 700, letterSpacing: "0.2em", color: "rgba(255,255,255,0.35)", textTransform: "uppercase", margin: "6px 0 0" }}>{subtitle}</p>}
           </div>
@@ -156,6 +156,8 @@ export default function TeamLeads({ car, team, subtitle, squarePhotos, rows, arc
                     <img
                       src={lead.photo}
                       alt={lead.name}
+                      loading="lazy"
+                      decoding="async"
                       style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top", display: "block" }}
                     />
                   )}
@@ -184,7 +186,7 @@ export default function TeamLeads({ car, team, subtitle, squarePhotos, rows, arc
           {photos.length > 0 && (
             <div>
               <p style={{ fontSize: "0.55rem", fontWeight: 700, letterSpacing: "0.28em", color: "rgba(255,255,255,0.35)", textTransform: "uppercase", textAlign: "center", marginBottom: "14px" }}>
-                2t6 PHOTOS
+                2t5–2t6 PHOTOS
               </p>
               <PhotoCarousel photos={photos} />
             </div>

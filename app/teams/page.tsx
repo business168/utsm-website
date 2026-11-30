@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = { title: "TEAMS" };
 
 // One panoramic image. Each card shows a different third via background-position.
-const IMG = "/tempest-car.png";
+const IMG = "/tempest-car.webp";
 
 const teams = [
   {
@@ -37,18 +37,21 @@ export default function TeamsPage() {
         {teams.map((team) => (
           <Link key={team.name} href={team.href} className="team-card">
 
-            {/* Image: 300% wide background so each card shows exactly 1/3 of the photo */}
-            <div
-              className="team-img"
-              style={{
-                height: "380px",
-                backgroundImage: `url('${IMG}')`,
-                backgroundSize: "300% auto",
-                backgroundPosition: team.bgPos,
-                backgroundRepeat: "no-repeat",
-                backgroundColor: "#0b1929",
-              }}
-            />
+            {/* Image: 300% wide background so each card shows exactly 1/3 of the photo.
+                The hover zoom scales about bgPos, which matches growing the background-size but runs on the GPU. */}
+            <div style={{ overflow: "hidden", backgroundColor: "#0b1929" }}>
+              <div
+                className="team-img"
+                style={{
+                  height: "380px",
+                  backgroundImage: `url('${IMG}')`,
+                  backgroundSize: "300% auto",
+                  backgroundPosition: team.bgPos,
+                  backgroundRepeat: "no-repeat",
+                  transformOrigin: team.bgPos,
+                }}
+              />
+            </div>
 
             {/* Full-width blue label — sits between image and white panel */}
             <div

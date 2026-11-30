@@ -132,6 +132,7 @@ export default function ContactPage() {
         <img
           src="/DSC09057.jpg"
           alt="UTSM team"
+          fetchPriority="high"
           className="contact-hero-img"
           style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 40%", display: "block", position: "absolute", inset: 0 }}
         />

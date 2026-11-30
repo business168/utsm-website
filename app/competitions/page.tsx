@@ -167,6 +167,7 @@ export default function CompetitionsPage() {
         <img
           src="/UC 2026.JPG"
           alt="UTSM at Shell Eco-Marathon"
+          fetchPriority="high"
           className="hero-img"
           style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 50%", display: "block", position: "absolute", inset: 0 }}
         />

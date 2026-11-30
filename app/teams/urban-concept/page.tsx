@@ -54,5 +54,5 @@ const archive2t6 = [
 const photos2t6: { src: string; alt: string }[] = [];
 
 export default function UrbanConceptPage() {
-  return <TeamLeads car="JACKSON STORM · 2t7" team="Urban Concept" subtitle="JACKSON STORM" squarePhotos rows={rows} archive={archive2t6} photos={photos2t6} />;
+  return <TeamLeads car="JACKSON STORM · 2t6–2t7" team="Urban Concept" subtitle="JACKSON STORM" squarePhotos rows={rows} archive={archive2t6} photos={photos2t6} />;
 }

@@ -157,19 +157,21 @@ export default function BusinessPage() {
               SEASON ARCHIVE
             </p>
             <h2 style={{ fontFamily: "var(--font-anton)", fontSize: "clamp(1.6rem, 3.5vw, 2.4rem)", color: "white", textTransform: "uppercase", letterSpacing: "0.08em", margin: 0 }}>
-              Business Leads 2t6
+              Business Leads 2t5–2t6
             </h2>
           </div>
 
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", justifyContent: "center" }}>
+          <div className="archive-grid">
             {archive2t6.map((lead) => {
             return (
-              <div key={`${lead.name}-${lead.role}`} className="lead-card" style={{ flex: "1 1 130px", maxWidth: "175px" }}>
+              <div key={`${lead.name}-${lead.role}`} className="lead-card">
                 <div style={{ position: "relative", width: "100%", aspectRatio: "4/5", overflow: "hidden", backgroundColor: "#1a3464" }}>
                   {lead.photo && (
                     <img
                       src={lead.photo}
                       alt={lead.name}
+                      loading="lazy"
+                      decoding="async"
                       style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top", display: "block" }}
                     />
                   )}
@@ -196,6 +198,21 @@ export default function BusinessPage() {
 
         </div>
       </section>
+
+      <style>{`
+        /* 8 archive leads, so 4 per row keeps both rows full */
+        .archive-grid {
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 175px));
+          gap: 10px;
+          justify-content: center;
+        }
+        @media (max-width: 620px) {
+          .archive-grid {
+            grid-template-columns: repeat(2, minmax(0, 175px));
+          }
+        }
+      `}</style>
     </>
   );
 }

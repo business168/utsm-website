@@ -27,8 +27,9 @@ const cars = [
     name: "JACKSON STORM",
     class: "URBAN CONCEPT",
     accentColor: "#3b82f6",
-    image: "/urban-concept-2026.jpg",
+    image: "/urban-concept-2026-wide.jpg",
     imagePosition: "52% center",
+    scale: 1.2,
     flipLayout: true,
     isCurrent: true,
     href: "/cars/jackson-storm",
@@ -55,9 +56,9 @@ const cars = [
     name: "LIGHTNING McWIN",
     class: "URBAN CONCEPT",
     accentColor: "#ef4444",
-    image: "/lightning-mcwin-wide.png",
+    image: "/lightning-mcwin-wide.webp",
     imagePosition: "52% center",
-    scale: 1.6, // extra zoom beyond cover; the CSS scale property stacks with the hover transform
+    scale: 1.4, // extra zoom beyond cover; the CSS scale property stacks with the hover transform
     translate: "0 -8%", // negative moves the photo up; keep under (scale - 1) / 2 or a gap shows
     flipLayout: true,
     isCurrent: false,
@@ -112,6 +113,7 @@ export default function CarsPage() {
         <img
           src="/Prototype 2025.jpg"
           alt="UTSM Prototype Raven"
+          fetchPriority="high"
           className="hero-img"
           style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 75%", display: "block", position: "absolute", inset: 0 }}
         />
@@ -176,155 +178,156 @@ export default function CarsPage() {
               {seasonCars.map((car, i) => {
                 const CardWrapper = car.href
                   ? ({ children }: { children: React.ReactNode }) => (
-                      <Link href={car.href!} className="car-card block" style={{
-                        display: "grid",
-                        gridTemplateColumns: "1fr 1fr",
-                        height: "65vh",
-                        overflow: "hidden",
-                        borderRadius: "6px",
-                        border: "1px solid rgba(255,255,255,0.15)",
-                        marginBottom: i < seasonCars.length - 1 ? "1.5rem" : 0,
-                        textDecoration: "none",
-                        cursor: "pointer",
-                      }}>{children}</Link>
-                    )
-                  : ({ children }: { children: React.ReactNode }) => (
-                      <div className="car-card" style={{
-                        display: "grid",
-                        gridTemplateColumns: "1fr 1fr",
-                        height: "65vh",
-                        overflow: "hidden",
-                        borderRadius: "6px",
-                        border: "1px solid rgba(255,255,255,0.15)",
-                        marginBottom: i < seasonCars.length - 1 ? "1.5rem" : 0,
-                      }}>{children}</div>
-                    );
-                return (
-                <ScrollReveal key={car.id} delay={i * 0.08}>
-                  <CardWrapper>
-                    <div style={{
-                      order: car.flipLayout ? 2 : 1,
-                      position: "relative",
+                    <Link href={car.href!} className="car-card block" style={{
+                      display: "grid",
+                      gridTemplateColumns: "1fr 1fr",
                       overflow: "hidden",
-                      backgroundColor: "#060f22",
-                    }}>
-                      {car.image ? (
-                        <>
-                          <img
-                            src={car.image}
-                            alt={`${car.class} ${car.name}`}
-                            className="car-photo"
-                            style={{
-                              width: "100%",
-                              height: "100%",
-                              objectFit: car.showWhole ? "contain" : "cover",
-                              objectPosition: car.imagePosition,
-                              scale: car.scale,
-                              translate: car.translate,
-                              display: "block",
-                              transition: "transform 0.8s cubic-bezier(0.23, 1, 0.32, 1)",
-                              filter: car.isCurrent ? "none" : "saturate(0.75) brightness(0.85)",
-                            }}
-                          />
-                          <div style={{
-                            position: "absolute",
-                            inset: 0,
-                            pointerEvents: "none",
-                            background: car.flipLayout
-                              ? "linear-gradient(to left, rgba(6,15,34,0.55) 0%, transparent 45%)"
-                              : "linear-gradient(to right, rgba(6,15,34,0.55) 0%, transparent 45%)",
-                          }} />
-                        </>
-                      ) : (
-                        <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden" }}>
-                          <span style={{
-                            fontFamily: "var(--font-anton)",
-                            fontSize: "clamp(4rem, 9vw, 7rem)",
-                            color: "rgba(255,255,255,0.04)",
-                            letterSpacing: "0.05em",
-                            textTransform: "uppercase",
-                            userSelect: "none",
-                            textAlign: "center",
-                            lineHeight: 1.1,
-                            padding: "1rem",
-                          }}>
-                            {car.name}
-                          </span>
-                        </div>
-                      )}
-                    </div>
-
-                    <div style={{
-                      order: car.flipLayout ? 1 : 2,
-                      display: "flex",
-                      flexDirection: "column",
-                      justifyContent: "center",
-                      padding: "clamp(2rem, 5vw, 4rem)",
-                      background: "linear-gradient(145deg, #06111e 0%, #0b1a3a 100%)",
-                      borderLeft: car.flipLayout ? "none" : `4px solid ${car.accentColor}`,
-                      borderRight: car.flipLayout ? `4px solid ${car.accentColor}` : "none",
-                      boxShadow: "inset 0 1px 0 rgba(255,255,255,0.07), inset 0 -1px 0 rgba(0,0,0,0.2)",
-                    }}>
-                      <div style={{ marginBottom: "1.5rem" }}>
-                        <span style={{
-                          display: "inline-block",
-                          padding: "0.3rem 0.85rem",
-                          fontSize: "0.6rem",
-                          fontWeight: 800,
-                          letterSpacing: "0.22em",
-                          textTransform: "uppercase",
-                          color: "rgba(255,255,255,0.6)",
-                          backgroundColor: "rgba(255,255,255,0.06)",
-                          border: "1px solid rgba(255,255,255,0.18)",
-                          borderRadius: "2px",
-                        }}>
-                          {car.year}
-                        </span>
-                      </div>
-
-                      <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginBottom: "0.65rem" }}>
-                        <div style={{ width: "6px", height: "6px", borderRadius: "50%", backgroundColor: car.accentColor, flexShrink: 0 }} />
-                        <span style={{
-                          fontSize: "0.65rem",
-                          fontWeight: 700,
-                          letterSpacing: "0.22em",
-                          color: "rgba(255,255,255,0.5)",
-                          textTransform: "uppercase",
-                        }}>
-                          {car.class}
-                        </span>
-                      </div>
-
-                      <h2 style={{
-                        fontFamily: "var(--font-anton)",
-                        fontSize: "clamp(2.2rem, 4.5vw, 3.8rem)",
-                        lineHeight: 0.95,
-                        color: "white",
-                        letterSpacing: "0.03em",
-                        marginBottom: "1.5rem",
+                      borderRadius: "6px",
+                      border: "1px solid rgba(255,255,255,0.15)",
+                      marginBottom: i < seasonCars.length - 1 ? "1.5rem" : 0,
+                      textDecoration: "none",
+                      cursor: "pointer",
+                    }}>{children}</Link>
+                  )
+                  : ({ children }: { children: React.ReactNode }) => (
+                    <div className="car-card" style={{
+                      display: "grid",
+                      gridTemplateColumns: "1fr 1fr",
+                      overflow: "hidden",
+                      borderRadius: "6px",
+                      border: "1px solid rgba(255,255,255,0.15)",
+                      marginBottom: i < seasonCars.length - 1 ? "1.5rem" : 0,
+                    }}>{children}</div>
+                  );
+                return (
+                  <ScrollReveal key={car.id} delay={i * 0.08}>
+                    <CardWrapper>
+                      <div className="car-photo-box" style={{
+                        order: car.flipLayout ? 2 : 1,
+                        alignSelf: "stretch",
+                        position: "relative",
+                        overflow: "hidden",
+                        backgroundColor: "#060f22",
                       }}>
-                        {car.name}
-                      </h2>
+                        {car.image ? (
+                          <>
+                            <img
+                              src={car.image}
+                              alt={`${car.class} ${car.name}`}
+                              loading="lazy"
+                              decoding="async"
+                              className="car-photo"
+                              style={{
+                                width: "100%",
+                                height: "100%",
+                                objectFit: car.showWhole ? "contain" : "cover",
+                                objectPosition: car.imagePosition,
+                                scale: car.scale,
+                                translate: car.translate,
+                                display: "block",
+                                transition: "transform 0.8s cubic-bezier(0.23, 1, 0.32, 1)",
+                                filter: car.isCurrent ? "none" : "saturate(0.75) brightness(0.85)",
+                              }}
+                            />
+                            <div style={{
+                              position: "absolute",
+                              inset: 0,
+                              pointerEvents: "none",
+                              background: car.flipLayout
+                                ? "linear-gradient(to left, rgba(6,15,34,0.55) 0%, transparent 45%)"
+                                : "linear-gradient(to right, rgba(6,15,34,0.55) 0%, transparent 45%)",
+                            }} />
+                          </>
+                        ) : (
+                          <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden" }}>
+                            <span style={{
+                              fontFamily: "var(--font-anton)",
+                              fontSize: "clamp(4rem, 9vw, 7rem)",
+                              color: "rgba(255,255,255,0.04)",
+                              letterSpacing: "0.05em",
+                              textTransform: "uppercase",
+                              userSelect: "none",
+                              textAlign: "center",
+                              lineHeight: 1.1,
+                              padding: "1rem",
+                            }}>
+                              {car.name}
+                            </span>
+                          </div>
+                        )}
+                      </div>
 
                       <div style={{
-                        width: "3rem",
-                        height: "2px",
-                        backgroundColor: car.accentColor,
-                        marginBottom: "1.5rem",
-                        opacity: 0.9,
-                      }} />
-
-                      <p style={{
-                        color: "rgba(190,210,240,0.78)",
-                        lineHeight: 1.75,
-                        fontSize: "0.88rem",
-                        maxWidth: "380px",
+                        order: car.flipLayout ? 1 : 2,
+                        display: "flex",
+                        flexDirection: "column",
+                        justifyContent: "center",
+                        padding: "clamp(2rem, 5vw, 4rem)",
+                        background: "linear-gradient(145deg, #06111e 0%, #0b1a3a 100%)",
+                        borderLeft: car.flipLayout ? "none" : `4px solid ${car.accentColor}`,
+                        borderRight: car.flipLayout ? `4px solid ${car.accentColor}` : "none",
+                        boxShadow: "inset 0 1px 0 rgba(255,255,255,0.07), inset 0 -1px 0 rgba(0,0,0,0.2)",
                       }}>
-                        {car.desc}
-                      </p>
-                    </div>
-                  </CardWrapper>
-                </ScrollReveal>
+                        <div style={{ marginBottom: "1.5rem" }}>
+                          <span style={{
+                            display: "inline-block",
+                            padding: "0.3rem 0.85rem",
+                            fontSize: "0.6rem",
+                            fontWeight: 800,
+                            letterSpacing: "0.22em",
+                            textTransform: "uppercase",
+                            color: "rgba(255,255,255,0.6)",
+                            backgroundColor: "rgba(255,255,255,0.06)",
+                            border: "1px solid rgba(255,255,255,0.18)",
+                            borderRadius: "2px",
+                          }}>
+                            {car.year}
+                          </span>
+                        </div>
+
+                        <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginBottom: "0.65rem" }}>
+                          <div style={{ width: "6px", height: "6px", borderRadius: "50%", backgroundColor: car.accentColor, flexShrink: 0 }} />
+                          <span style={{
+                            fontSize: "0.65rem",
+                            fontWeight: 700,
+                            letterSpacing: "0.22em",
+                            color: "rgba(255,255,255,0.5)",
+                            textTransform: "uppercase",
+                          }}>
+                            {car.class}
+                          </span>
+                        </div>
+
+                        <h2 style={{
+                          fontFamily: "var(--font-anton)",
+                          fontSize: "clamp(2.2rem, 4.5vw, 3.8rem)",
+                          lineHeight: 0.95,
+                          color: "white",
+                          letterSpacing: "0.03em",
+                          marginBottom: "1.5rem",
+                        }}>
+                          {car.name}
+                        </h2>
+
+                        <div style={{
+                          width: "3rem",
+                          height: "2px",
+                          backgroundColor: car.accentColor,
+                          marginBottom: "1.5rem",
+                          opacity: 0.9,
+                        }} />
+
+                        <p style={{
+                          color: "rgba(190,210,240,0.78)",
+                          lineHeight: 1.75,
+                          fontSize: "0.88rem",
+                          maxWidth: "380px",
+                        }}>
+                          {car.desc}
+                        </p>
+                      </div>
+                    </CardWrapper>
+                  </ScrollReveal>
                 );
               })}
             </div>
@@ -343,7 +346,6 @@ export default function CarsPage() {
         @media (max-width: 767px) {
           .car-card {
             grid-template-columns: 1fr !important;
-            height: auto !important;
           }
           .car-card > div {
             order: unset !important;
@@ -353,7 +355,19 @@ export default function CarsPage() {
           }
         }
         .car-card {
+          container-type: inline-size;
           transition: border-color 0.4s ease, box-shadow 0.4s ease;
+        }
+        .car-photo-box {
+          aspect-ratio: 1 / 1;
+        }
+        @media (min-width: 768px) {
+          /* square (50cqw is half the card) so the crop matches across screens, but never taller than 65vh; still grows if the text beside it needs more */
+          .car-photo-box {
+            aspect-ratio: auto;
+            min-height: min(50cqw, 65vh);
+            contain: size; /* otherwise a portrait photo (Raven) stretches the card to its own height */
+          }
         }
         .car-card:hover {
           border-color: rgba(255,255,255,0.35);

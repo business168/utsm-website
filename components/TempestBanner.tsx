@@ -118,6 +118,8 @@ export default function TempestBanner() {
           -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 64%, transparent 82%);
           mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 64%, transparent 82%);
           animation: tempest-fade 1.6s ease 0.7s both;
+          /* own GPU layer: the glints repaint every frame, and without this they drag the filtered car and masked driver into each repaint */
+          will-change: transform;
         }
         .tempest-stream { stroke: rgba(150,186,255,0.2); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
         .tempest-glint {

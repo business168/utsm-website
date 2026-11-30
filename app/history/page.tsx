@@ -34,6 +34,7 @@ export default function HistoryPage() {
         <img
           src="/DSC08945%20(2).jpg"
           alt="UTSM team working on a car"
+          fetchPriority="high"
           style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 25%", display: "block", position: "absolute", inset: 0 }}
         />
         <div className="absolute inset-0" style={{ backgroundColor: "rgba(20,45,110,0.55)" }} />

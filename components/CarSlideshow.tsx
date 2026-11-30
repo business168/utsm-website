@@ -27,8 +27,12 @@ export default function CarSlideshow() {
   return (
     <div className="relative overflow-hidden" style={{ minHeight: '85vh' }}>
 
-      {/* All slides always in DOM — CSS crossfade, no flicker */}
-      {slides.map((slide, i) => (
+      {/* All slides in DOM for the CSS crossfade, but only photos within 2 of the current one are loaded:
+          the neighbours are ready before they fade in, and a slide still fading out survives a double click */}
+      {slides.map((slide, i) => {
+        const d = Math.abs(i - index);
+        const near = Math.min(d, slides.length - d) <= 2;
+        return (
         <div
           key={slide.image}
           className="absolute inset-0"
@@ -38,12 +42,16 @@ export default function CarSlideshow() {
             zIndex: i === index ? 1 : 0,
           }}
         >
-          <img
-            src={slide.image}
-            alt={`${slide.team} car ${slide.year}`}
-            className="w-full h-full object-cover"
-            style={{ objectPosition: slide.position }}
-          />
+          {near && (
+            <img
+              src={slide.image}
+              alt={`${slide.team} car ${slide.year}`}
+              loading="lazy"
+              decoding="async"
+              className="w-full h-full object-cover"
+              style={{ objectPosition: slide.position }}
+            />
+          )}
           <div
             className="absolute inset-0"
             style={{
@@ -51,7 +59,8 @@ export default function CarSlideshow() {
             }}
           />
         </div>
-      ))}
+        );
+      })}
 
       {/* Label animates in on slide change */}
       <AnimatePresence mode="wait">

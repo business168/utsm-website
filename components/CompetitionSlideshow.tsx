@@ -36,6 +36,8 @@ export default function CompetitionSlideshow({ photos, isCurrent }: { photos: Ph
               <img
                 src={photo.src}
                 alt={photo.caption}
+                loading="lazy"
+                decoding="async"
                 style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
               />
               <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(5,15,40,0.7) 0%, transparent 50%)", opacity: 0, transition: "opacity 0.3s ease" }} className="slide-overlay" />

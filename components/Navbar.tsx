@@ -46,8 +46,9 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 backdrop-blur-md transition-all duration-300 ${
-        scrolled ? 'border-b border-white/10' : 'border-b border-transparent'
+      // blur only once scrolled: at the top the bar is transparent, and blurring the hero video behind it costs every frame
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        scrolled ? 'border-b border-white/10 backdrop-blur-md' : 'border-b border-transparent'
       }`}
       style={{ backgroundColor: scrolled ? 'rgba(20, 45, 110, 0.92)' : 'rgba(20, 45, 110, 0)' }}
     >

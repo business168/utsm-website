@@ -6,20 +6,21 @@ export const metadata: Metadata = { title: "Prototype Team" };
 const rows = [
   [
     { name: "Keaton Bailie",         role: "Captain",                photo: "/Keaton%20Bailie.JPG",           linkedin: "https://ca.linkedin.com/in/keaton-bailie" },
-    { name: "Brayden Chan Carusone", role: "Technical Director",     photo: "/Brayden%20Chan%20Carusone.JPG", linkedin: "https://ca.linkedin.com/in/b-chan-carusone" },
+    { name: "Brayden Chan Carusone", role: "Technical Director",     photo: "/team-2t7/brayden.jpg",          linkedin: "https://ca.linkedin.com/in/b-chan-carusone" },
   ],
   [
     { name: "Rihanna Popescu",       role: "Aerostructural Lead",    photo: "/team-2t7/rihanna.jpg",          linkedin: "https://ca.linkedin.com/in/rihannapopescu" },
     { name: "Emma Sun",              role: "Aerostructural Lead",    photo: "/team-2t7/emma.jpg",             linkedin: "" },
+    { name: "Marco Bordignon",       role: "Aerostructural Lead",    photo: "/team-2t7/marco.jpg",            linkedin: "https://www.linkedin.com/in/marco-joseph-bordignon/" },
   ],
   [
     { name: "Rafael Simogiarto",     role: "Mechanical Lead",        photo: "/team-2t7/raf.jpg",              linkedin: "https://ca.linkedin.com/in/rafael-simogiarto-739018259" },
     { name: "Ella Thompson",         role: "Mechanical Lead",        photo: "/Ella%20Thompson.jpg",           linkedin: "https://ca.linkedin.com/in/ellathompson-" },
   ],
   [
-    { name: "Grace Chang",           role: "Electrical Lead",        photo: "/team-2t7/grace.jpg",            linkedin: "https://ca.linkedin.com/in/grace-chang-7308842a7" },
-    { name: "Cynthia Wei",           role: "Electrical Lead",        photo: "/team-2t7/cynthia.jpg",          linkedin: "https://ca.linkedin.com/in/cynthiaawei" },
-    { name: "Benjamin Noto",         role: "Powertrain Lead",        photo: "/Benjamin%20Noto.JPG",           linkedin: "https://ca.linkedin.com/in/benjamin-noto" },
+    { name: "Grace Chang",           role: "Electrical Lead",        photo: "/team-2t7/grace-chang.jpg",      linkedin: "https://ca.linkedin.com/in/grace-chang-7308842a7" },
+    { name: "Cynthia Wei",           role: "Electrical Lead",        photo: "/team-2t7/cynthia-wei.jpg",      linkedin: "https://ca.linkedin.com/in/cynthiaawei" },
+    { name: "Benjamin Noto",         role: "Powertrain Lead",        photo: "/team-2t7/benjamin.jpg",         linkedin: "https://ca.linkedin.com/in/benjamin-noto" },
   ],
   [
     { name: "Rihanna Popescu",       role: "Driver",                 photo: "/team-2t7/rihanna.jpg",          linkedin: "https://ca.linkedin.com/in/rihannapopescu" },
@@ -43,5 +44,5 @@ const archive2t6 = [
 const photos2t6: { src: string; alt: string }[] = [];
 
 export default function PrototypePage() {
-  return <TeamLeads car="TEMPEST · 2t7" team="Prototype" squarePhotos rows={rows} archive={archive2t6} photos={photos2t6} />;
+  return <TeamLeads car="TEMPEST · 2t6–2t7" team="Prototype" squarePhotos rows={rows} archive={archive2t6} photos={photos2t6} />;
 }

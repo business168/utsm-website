@@ -26,7 +26,7 @@ export default function PhotoCarousel({ photos }: { photos: Photo[] }) {
         {n > 1 && (
           <button onClick={prev} aria-label="Previous photo"
             style={{ position: 'relative', flex: '0 0 13%', overflow: 'hidden', borderRadius: '4px', border: '1px solid rgba(255,255,255,0.15)', cursor: 'pointer', padding: 0, background: 'none' }}>
-            <img src={photos[prevIdx].src} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', opacity: 0.55 }} />
+            <img src={photos[prevIdx].src} alt="" loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', opacity: 0.55 }} />
             <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(0,0,0,0.28)' }}>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
             </div>
@@ -39,6 +39,8 @@ export default function PhotoCarousel({ photos }: { photos: Photo[] }) {
             <img
               key={p.src}
               src={p.src}
+              loading="lazy"
+              decoding="async"
               alt={i === index ? (p.alt ?? '') : ''}
               style={{
                 position: 'absolute', inset: 0,
@@ -62,7 +64,7 @@ export default function PhotoCarousel({ photos }: { photos: Photo[] }) {
         {n > 1 && (
           <button onClick={next} aria-label="Next photo"
             style={{ position: 'relative', flex: '0 0 13%', overflow: 'hidden', borderRadius: '4px', border: '1px solid rgba(255,255,255,0.15)', cursor: 'pointer', padding: 0, background: 'none' }}>
-            <img src={photos[nextIdx].src} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', opacity: 0.55 }} />
+            <img src={photos[nextIdx].src} alt="" loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', opacity: 0.55 }} />
             <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(0,0,0,0.28)' }}>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
             </div>

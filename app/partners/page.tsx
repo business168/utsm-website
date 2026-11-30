@@ -80,6 +80,7 @@ export default function PartnersPage() {
         <img
           src="/DSC08454.jpg"
           alt="UTSM team"
+          fetchPriority="high"
           className="hero-img"
           style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 30%", display: "block", position: "absolute", inset: 0 }}
         />
@@ -192,8 +193,10 @@ export default function PartnersPage() {
               </div>
               <div style={{ position: "relative", flex: 1, overflow: "hidden" }}>
                 <img
-                  src="/cover_image_only_preview.png"
+                  src="/cover_image_only_preview.webp"
                   alt="Sponsorship Package Preview"
+                  loading="lazy"
+                  decoding="async"
                   style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 80%" }}
                 />
                 <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(5,15,40,0.92) 0%, rgba(5,15,40,0.15) 55%, transparent 100%)" }} />
@@ -249,7 +252,7 @@ export default function PartnersPage() {
                 <a href={s.url} target="_blank" rel="noopener noreferrer" className="sp-card" title={s.name} style={s.darkBg ? { backgroundColor: "#1a3464" } : undefined}>
                   <div className="sp-card-inner">
                     {s.logo
-                      ? <img src={s.logo} alt={s.name} className="sp-logo" />
+                      ? <img src={s.logo} alt={s.name} loading="lazy" decoding="async" className="sp-logo" />
                       : <span className="sp-fallback" style={s.darkBg ? { color: "white" } : undefined}>{s.name}</span>}
                   </div>
                   {s.blurb && (
@@ -279,7 +282,7 @@ export default function PartnersPage() {
                 <a href={s.url} target="_blank" rel="noopener noreferrer" className="sp-card" title={s.name} style={s.darkBg ? { backgroundColor: "#1a3464" } : undefined}>
                   <div className="sp-card-inner">
                     {s.logo
-                      ? <img src={s.logo} alt={s.name} className="sp-logo" />
+                      ? <img src={s.logo} alt={s.name} loading="lazy" decoding="async" className="sp-logo" />
                       : <span className="sp-fallback" style={s.darkBg ? { color: "white" } : undefined}>{s.name}</span>}
                   </div>
                   {s.blurb && (
